@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: crm_hcp_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crm_user
+      POSTGRES_PASSWORD: crm_password
+      POSTGRES_DB: crm_hcp
+    ports:
+      - "5432:5432"
+    volumes:
+      - crm_hcp_pgdata:/var/lib/postgresql/data
+
+volumes:
+  crm_hcp_pgdata:
